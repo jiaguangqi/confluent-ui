@@ -1,0 +1,23 @@
+[Unit]
+Description=Confluent UI restricted administration helper
+After=confluent.service
+Before=confluent-ui.service confluent-ui-v2.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/confluent-ui-v2
+EnvironmentFile=-/etc/confluent-ui.env
+ExecStart=/usr/bin/node /opt/confluent-ui-v2/server/admin-server.js
+Restart=on-failure
+RestartSec=2
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/run /var/lib/confluent-ui /var/lib/confluent/public/os -/var/lib/confluent/private/os /var/lib/tftpboot /opt/confluent-backups /etc/confluent /etc/hosts /etc/chrony.conf /etc/dnsmasq.d /etc/httpd/conf.d /etc/systemd/system /etc/rsyslog.d /var/log/confluent-nodes
+
+[Install]
+WantedBy=multi-user.target

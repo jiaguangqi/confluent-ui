@@ -1,0 +1,35 @@
+[Unit]
+Description=Confluent UI HTTPS frontend and V2 reverse proxy
+Wants=network-online.target confluent-ui-admin.service
+After=network-online.target confluent-ui-admin.service confluent-ui-v2.service
+Requires=confluent-ui-v2.service
+
+[Service]
+Type=simple
+User=confluent-ui
+Group=confluent
+WorkingDirectory=/opt/confluent-ui-v2
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=4173
+Environment=CONFLUENT_UI_HTTPS_HOST=0.0.0.0
+EnvironmentFile=/etc/confluent-ui.env
+ExecStart=/usr/bin/node /opt/confluent-ui-v2/server/index.js
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=30s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+ReadOnlyPaths=/var/lib/confluent/public/os -/opt/confluent-docs-master
+ReadWritePaths=/var/lib/confluent-ui /run
+
+[Install]
+WantedBy=multi-user.target

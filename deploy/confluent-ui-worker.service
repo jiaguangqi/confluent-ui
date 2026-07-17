@@ -1,0 +1,33 @@
+[Unit]
+Description=Confluent UI PostgreSQL durable task worker
+After=network-online.target confluent.service confluent-ui-postgresql.service
+Wants=network-online.target
+Requires=confluent-ui-postgresql.service
+
+[Service]
+Type=simple
+User=confluent-ui
+Group=confluent
+WorkingDirectory=/opt/confluent-ui-v2
+Environment=NODE_ENV=production
+EnvironmentFile=-/etc/confluent-ui.env
+EnvironmentFile=-/etc/confluent-ui/v2.env
+EnvironmentFile=-/etc/confluent-ui-v2.env
+ExecStart=/usr/bin/node /opt/confluent-ui-v2/dist-backend/worker.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/confluent-ui /run
+
+[Install]
+WantedBy=multi-user.target

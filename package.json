@@ -1,0 +1,50 @@
+{
+  "name": "confluent-ui",
+  "version": "2.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "test": "node --test server/*.test.js",
+    "test:v2": "tsx --test backend/test/*.test.ts",
+    "test:ui": "vitest run src",
+    "audit:public": "bash scripts/check-public-repo.sh",
+    "build": "tsc --noEmit && vite build",
+    "build:v2": "tsc -p backend/tsconfig.json",
+    "serve:v2": "node dist-backend/server.js",
+    "serve:worker": "node dist-backend/worker.js",
+    "dev:v2": "tsx backend/src/server.ts",
+    "dev:worker": "tsx backend/src/worker.ts",
+    "preview": "vite preview --host 0.0.0.0",
+    "serve": "node server/index.js"
+  },
+  "dependencies": {
+    "@fastify/static": "^10.1.0",
+    "@tabler/icons-react": "^3.44.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "fastify": "^5.10.0",
+    "lucide-react": "^0.468.0",
+    "pg": "^8.22.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^3.9.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.20.1",
+    "@types/pg": "^8.20.0",
+    "@types/react": "^19.0.1",
+    "@types/react-dom": "^19.0.2",
+    "jsdom": "^26.1.0",
+    "tsx": "^4.23.0",
+    "vitest": "^3.2.7"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "9.6.0"
+  }
+}

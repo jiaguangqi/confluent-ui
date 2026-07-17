@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec /usr/bin/node /opt/confluent-ui-v2/server/admin-helper.js "$@"

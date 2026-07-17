@@ -1,0 +1,34 @@
+[Unit]
+Description=Confluent UI V2 API service
+Wants=network-online.target
+After=network-online.target confluent.service confluent-ui-postgresql.service
+Requires=confluent-ui-postgresql.service
+
+[Service]
+Type=simple
+User=confluent-ui
+Group=confluent
+WorkingDirectory=/opt/confluent-ui-v2
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=4273
+Environment=CONFLUENT_BIN_DIR=/opt/confluent/bin
+EnvironmentFile=/etc/confluent-ui.env
+EnvironmentFile=/etc/confluent-ui/v2.env
+ExecStart=/usr/bin/npm run serve:v2
+Restart=on-failure
+RestartSec=3s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/confluent-ui
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=Confluent UI PostgreSQL 16 database
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=/var/lib/confluent-ui/postgresql
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/confluent-ui/postgresql.env
+ExecStartPre=-/usr/bin/podman rm -f confluent-ui-postgres
+ExecStart=/usr/bin/podman run --name confluent-ui-postgres --replace --pull=never --log-driver=journald --env-file /etc/confluent-ui/postgresql.env --network host --volume /var/lib/confluent-ui/postgresql:/var/lib/postgresql/data:Z --health-cmd "pg_isready -h 127.0.0.1 -U confluent_ui -d confluent_ui" --health-interval 10s --health-timeout 5s --health-retries 6 ${POSTGRES_IMAGE} -c listen_addresses=127.0.0.1
+ExecStop=/usr/bin/podman stop --time 15 confluent-ui-postgres
+ExecStopPost=-/usr/bin/podman rm -f confluent-ui-postgres
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=120s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target
